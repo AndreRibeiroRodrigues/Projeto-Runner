@@ -5,9 +5,10 @@ public class Coin : MonoBehaviour
     public float turnspeed = 90f;
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log("[COIN] Algo entrou no trigger: " + other.gameObject.name);
+        Debug.Log("[COIN] Trigger com: " + other.gameObject.name + " | Tag: " + other.tag);
+        // Debug.Log("[COIN] Algo entrou no trigger: " + other.gameObject.name);
 
-        // Se bater em obstáculo, destruir moeda
+        // // Se bater em obstáculo, destruir moeda
         if (other.gameObject.GetComponent<Obstacle>() != null)
         {
             Debug.Log("[COIN] Colidiu com Obstáculo, destruindo moeda.");
@@ -21,7 +22,7 @@ public class Coin : MonoBehaviour
             Debug.Log("[COIN] Não é o Player, saindo...");
             return;
         }
-
+        
         if (other.CompareTag("Player"))
         {
         Debug.Log("[COIN] Player pegou a moeda!");

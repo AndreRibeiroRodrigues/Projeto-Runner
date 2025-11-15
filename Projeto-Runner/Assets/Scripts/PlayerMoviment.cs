@@ -8,6 +8,7 @@ public class PlayerMoviment : MonoBehaviour
     public float speed = 5;
     public Rigidbody rb;
     float horizontalInput;
+    float jumpInput;
     public float horizontalMultiplier = 2;
 
 
@@ -16,7 +17,8 @@ public class PlayerMoviment : MonoBehaviour
         if (!alive) return;
         Vector3 forwardMove = transform.forward * speed * Time.fixedDeltaTime;
         Vector3 horizotalMove = transform.right * horizontalInput * speed * Time.fixedDeltaTime * horizontalMultiplier;
-        rb.MovePosition(rb.position + forwardMove + horizotalMove);
+        Vector3 jumpMove = Vector3.up * jumpInput * speed * Time.fixedDeltaTime;
+        rb.MovePosition(rb.position + forwardMove + horizotalMove + jumpMove);
 
     }
 
@@ -25,6 +27,7 @@ public class PlayerMoviment : MonoBehaviour
     void Update()
     {
         horizontalInput = Input.GetAxis("Horizontal");
+        jumpInput = Input.GetAxis("Jump");
         if(transform.position.y < -5)
         {
             Die();
@@ -33,12 +36,12 @@ public class PlayerMoviment : MonoBehaviour
     public void Die()
     {
         alive = false;
-        Invoke("Restart", 2);
+        GameManager.instance.GameOver();
     }
 
-    void Restart()
-    {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    // void Restart()
+    // {
+    //     SceneManager.LoadScene(SceneManager.GetActiveScene().name);
 
-    }
+    // }
 }

@@ -1,12 +1,12 @@
 using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
 
 public class GameManager : MonoBehaviour
 {
-
+    public bool paused;
     public int score;
     public static GameManager instance;
+    public GameObject gameOverPanel;
 
     public TextMeshProUGUI ScoreText;
     
@@ -19,6 +19,12 @@ public class GameManager : MonoBehaviour
     {
         instance = this;
     }
+
+    public void GameOver()
+    {
+        gameOverPanel.SetActive(true);
+        Time.timeScale = 0f; // pausa o jogo (opcional)
+    }
     void Start()
     {
         
@@ -27,6 +33,17 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        paused = Input.GetKeyDown(KeyCode.Escape);
+        if (paused)
+        {
+            if (Time.timeScale == 1f)
+            {
+                Time.timeScale = 0f; // Pausa o jogo
+            }
+            else
+            {
+                Time.timeScale = 1f; // Retoma o jogo
+            }
+        }
     }
 }
